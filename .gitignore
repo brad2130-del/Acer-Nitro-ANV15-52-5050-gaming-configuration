@@ -22,3 +22,7 @@ dist/
 # Compiled ACPI scratch (keep the curated ones under acpi/, ignore stray rebuilds)
 /*.aml
 /*.dat
+
+# AI Console: local config and usage history (keys live in env vars, not here)
+ai-console/config.json
+ai-console/data/

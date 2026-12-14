@@ -1,0 +1,43 @@
+{
+  "_comment": "Copy to config.json and edit. API keys are NOT stored here: each provider names an environment variable that holds its key (e.g. export API_CLUSTER_KEY=... before starting server.py).",
+  "providers": [
+    {
+      "id": "api-cluster",
+      "label": "api-cluster",
+      "base_url": "http://api-cluster.local:8000/v1",
+      "api_key_env": "API_CLUSTER_KEY",
+      "kind": "openai",
+      "limits": { "rpm": 120, "tpm": 400000, "daily_tokens": 20000000 },
+      "usage_path": null,
+      "models": []
+    },
+    {
+      "id": "qwen-api",
+      "label": "qwen-api",
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "api_key_env": "QWEN_API_KEY",
+      "kind": "openai",
+      "limits": { "rpm": 60, "tpm": 1000000, "daily_tokens": 10000000 },
+      "usage_path": null,
+      "models": ["qwen-plus", "qwen-turbo"]
+    }
+  ],
+  "redirects": {
+    "cluster-fast": "qwen-turbo",
+    "cluster-deep": "qwen-plus"
+  },
+  "research": [
+    {
+      "model": "qwen-plus",
+      "role": "research",
+      "summary": "Replace with what this model is used for in your setup.",
+      "links": []
+    },
+    {
+      "model": "dream-graph",
+      "role": "dreaming",
+      "summary": "Background model that runs while the console sleeps. Replace with your own description.",
+      "links": []
+    }
+  ]
+}
